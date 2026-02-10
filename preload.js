@@ -1,0 +1,31 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('api', {
+  getAllSongs: () => ipcRenderer.invoke('get-all-songs'),
+  getSong: (id) => ipcRenderer.invoke('get-song', id),
+  createSong: (song) => ipcRenderer.invoke('create-song', song),
+  updateSong: (id, song) => ipcRenderer.invoke('update-song', id, song),
+  deleteSong: (id) => ipcRenderer.invoke('delete-song', id),
+  searchSongs: (query) => ipcRenderer.invoke('search-songs', query),
+  getSongsByTag: (tagType, tagValue) => ipcRenderer.invoke('get-songs-by-tag', tagType, tagValue),
+  toggleFavorite: (id) => ipcRenderer.invoke('toggle-favorite', id),
+  getFavorites: () => ipcRenderer.invoke('get-favorites'),
+  saveVersion: (songId, lyrics) => ipcRenderer.invoke('save-version', songId, lyrics),
+  getVersions: (songId) => ipcRenderer.invoke('get-versions', songId),
+  restoreVersion: (versionId) => ipcRenderer.invoke('restore-version', versionId),
+  getIdeas: () => ipcRenderer.invoke('get-ideas'),
+  createIdea: (idea) => ipcRenderer.invoke('create-idea', idea),
+  updateIdea: (id, idea) => ipcRenderer.invoke('update-idea', id, idea),
+  deleteIdea: (id) => ipcRenderer.invoke('delete-idea', id),
+  getStatistics: () => ipcRenderer.invoke('get-statistics'),
+  exportBackup: () => ipcRenderer.invoke('export-backup'),
+  importBackup: (data) => ipcRenderer.invoke('import-backup', data),
+  addHighlight: (songId, lineText) => ipcRenderer.invoke('add-highlight', songId, lineText),
+  getHighlights: (songId) => ipcRenderer.invoke('get-highlights', songId),
+  removeHighlight: (highlightId) => ipcRenderer.invoke('remove-highlight', highlightId),
+  addBestLine: (songId, lineText) => ipcRenderer.invoke('add-best-line', songId, lineText),
+  getBestLines: () => ipcRenderer.invoke('get-best-lines'),
+  deleteBestLine: (id) => ipcRenderer.invoke('delete-best-line', id),
+  recordWritingSession: (words) => ipcRenderer.invoke('record-writing-session', words),
+  getWritingStreak: () => ipcRenderer.invoke('get-writing-streak')
+});

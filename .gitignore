@@ -1,0 +1,7 @@
+node_modules/
+release/
+dist/
+build-output/
+*.db
+.DS_Store
+Thumbs.db
