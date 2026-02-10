@@ -10,7 +10,6 @@ A modern desktop app for songwriters to compose, organize, and manage original s
 - **Progressing Ideas** vault for song concepts
 - **Best Lines Collection** to save your favorite lyrics
 - **Writing Statistics** with streak tracking
-- **Dark Mode** with modern UI
 
 ## Download
 
